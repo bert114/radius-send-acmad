@@ -1,0 +1,422 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="radius.MainPage">
+
+
+    <ContentPage.Resources>
+        <!--fs-->
+        <x:Double x:Key="fs-h">26</x:Double>
+        <x:Double x:Key="fs-p">15</x:Double>
+        <x:Double x:Key="sub-h">18</x:Double>
+
+        <!--color-->
+        <!--<Color x:Key="neutral50">#f4faff</Color>-->
+        <Color x:Key="neutral50">#ffffff</Color>
+
+        <Color x:Key="neutral100">#fafafa</Color>
+        <Color x:Key="neutral200">#f5f5f5</Color>
+        <Color x:Key="neutral300">#d0d5e3</Color>
+        <Color x:Key="neutral400">#9da0b4</Color>
+        <Color x:Key="neutral500">#6f7285</Color>
+        <Color x:Key="neutral900">#070712</Color>
+
+
+
+
+        <Color x:Key="clr-primary">#93caff</Color>
+        
+        
+        
+        <!--spacing-->
+        <x:Double x:Key="xs">4</x:Double>
+        <x:Double x:Key="s">8</x:Double>
+        <x:Double x:Key="m">16</x:Double>
+        <x:Double x:Key="l">32</x:Double>
+        <x:Double x:Key="xl">64</x:Double>
+
+
+
+
+
+
+
+
+
+
+
+        <Color x:Key="primary200"></Color>
+        <Color x:Key="primary300"></Color>
+
+
+        <!--
+        
+        
+        
+                gray-50	#f4faff
+                gray-100	#eff4ff
+                gray-200	#e2e7f4
+                gray-300	#d0d5e3
+                gray-400	#9da0b4
+                gray-500	#6f7285
+                gray-600	#525467
+                gray-700	#3f4054
+                gray-800	#272839
+                gray-900	#181828
+                gray-950	#070712
+        
+        
+        
+                blue-50	#f2f6ff
+                blue-100	#e2ebff
+                blue-200	#cddfff
+                blue-300	#a9c7ff
+                blue-400	#74a7ff
+                blue-500	#3a87ff
+                blue-600	#126fff
+                blue-700	#005df5
+                blue-800	#0048c9
+                blue-900	#003a9c
+                blue-950	#002568
+        
+        
+        -->
+
+
+    </ContentPage.Resources>
+
+    <ScrollView
+        >
+        <VerticalStackLayout 
+            Spacing="0"
+            BackgroundColor="{StaticResource neutral50}"
+            
+            >
+
+            <VerticalStackLayout
+                Padding="30,40,30,0"
+                >
+
+                
+                
+                <Label 
+                    Text="Circle Calculator"
+                    HorizontalTextAlignment="Center"
+                    FontFamily="{StaticResource heading}"
+                    FontSize="{StaticResource fs-h}"
+                    Margin="0,0,0,64"
+                    TextColor="{StaticResource neutral900}"
+                       />
+
+                <StackLayout 
+                    Shadow="#f5f5f5 0 8">
+                    
+                    <Frame WidthRequest="200"
+                       HeightRequest="200"
+                       Padding="0"
+                       CornerRadius="1000"
+                       BorderColor="Transparent"
+                       BackgroundColor="{StaticResource neutral200}"
+                       HasShadow="False"
+                       Margin="0,0,0,0">
+
+
+                    
+
+
+                    <Grid>
+
+                        <Frame
+                            x:Name="radiusCircle"
+                            WidthRequest="0"
+                            HeightRequest="0"
+                            Padding="0"
+                            CornerRadius="100"
+                            BorderColor="Transparent"
+                        
+                            BackgroundColor="{StaticResource clr-primary}">
+
+                        </Frame>
+                    </Grid>
+                    
+                </Frame>
+                </StackLayout>
+
+                
+
+                <Frame
+                    Padding="15,0"
+                    Margin="0,42,0,0"
+                    BorderColor="{StaticResource neutral200}"
+                    BackgroundColor="{StaticResource neutral100}"
+                    >
+                    
+                    <StackLayout 
+                        >
+
+
+
+                        <Entry
+                            x:Name="radiusTxt"
+                            HorizontalOptions="Fill"
+                            VerticalOptions="Fill"
+                            Placeholder="Enter text"
+                            TextColor="Black"
+                            PlaceholderColor="{StaticResource neutral300}"
+                            TextChanged="radiusTxt_TextChanged"
+                            Keyboard="Numeric"
+                            />
+
+
+
+                    </StackLayout>
+                    
+                    
+                </Frame>
+
+                <Label 
+                    x:Name="errorLabel"
+                    Text="Error" 
+                    TextColor="Transparent"
+                    FontSize="10"
+                    Margin="20,6,0,0"
+                    />
+
+
+                <VerticalStackLayout
+                    Margin="0,12,0,0"
+                    
+                    >
+                    
+                    <Slider 
+                        x:Name="sldRadius"
+                        
+                        Minimum="0"
+                        Maximum="100"
+                        Value="0"
+                        HorizontalOptions="Fill"
+                        MaximumHeightRequest="30"
+                        ValueChanged="sldRadius_ValueChanged"
+                        ThumbColor="{StaticResource clr-primary}"
+                        MaximumTrackColor="{StaticResource neutral400}"
+                        MinimumTrackColor="{StaticResource clr-primary}"
+                        ThumbImageSource="code.png"
+                        
+                            
+                            >
+                        
+                    </Slider>
+
+                    <Grid
+                        Margin="0,6,0,0"
+                        Padding="12,0"
+                          
+                          
+                          >
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+
+                        </Grid.ColumnDefinitions>
+                            
+                            
+                        <Label Text="0" Grid.Column="0"
+                               TextColor="{StaticResource neutral400}"/>
+                        <Label x:Name="lblSlideValue" Text="0" Grid.Column="1" 
+                               HorizontalTextAlignment="Center"
+                               TextColor="{StaticResource neutral400}"/>
+                        <Label Text="100" Grid.Column="2" 
+                               HorizontalTextAlignment="End"
+                               TextColor="{StaticResource neutral400}"/>
+
+
+                    </Grid>
+
+                    <Grid 
+                        ColumnSpacing="8"
+                        RowSpacing="10"
+                        Margin="0,16,0,0"
+                        Padding="40,0"
+                        >
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="4*"/>
+                            <RowDefinition Height="4*"/>
+                            <RowDefinition Height="4*"/>
+
+                        </Grid.RowDefinitions>
+                        
+                        <Button x:Name="btnNumber" 
+                                Clicked="btnNumber_Clicked" 
+                                Text="25" Grid.Column="0" 
+                                BackgroundColor="{StaticResource neutral500}" 
+                                Grid.Row="0"/>
+                        <Button 
+                            Clicked="btnNumber_Clicked" 
+                            Text="50" 
+                            Grid.Column="1" 
+                            BackgroundColor="{StaticResource neutral500}" 
+                            />
+                        <Button 
+                            Clicked="btnNumber_Clicked" 
+                            Text="75" Grid.Column="2" 
+                            BackgroundColor="{StaticResource neutral500}" />
+                        <Button Clicked="btnNumber_Clicked" 
+                                Text="100" Grid.Row="1" 
+                                Grid.ColumnSpan="3" 
+                                BackgroundColor="{StaticResource neutral500}" />
+
+                        <Button Clicked="btnNumber_Clicked" 
+                                Text="Reset"
+                                BackgroundColor="#ff8162" 
+                                Grid.ColumnSpan="4" Grid.Row="2" 
+                                Margin="0,16,0,0"/>
+
+                    </Grid>
+
+
+                </VerticalStackLayout>
+
+
+            </VerticalStackLayout>
+
+
+            <StackLayout
+                Padding="30,0"
+                Margin="0,64,0,32"
+                Shadow="#f5f5f5 4 4"
+                >
+
+
+
+                <Frame Margin="0,0,0,0"
+                       Padding="20,40"
+                       BackgroundColor="{StaticResource neutral200}"
+                       BorderColor="Transparent"
+                       >
+
+
+
+                    
+
+
+                    <StackLayout
+                        Spacing="10"
+                        Padding="0 ,0">
+                        <Label Text="Result"
+                               FontSize="20"
+                               TextColor="{StaticResource neutral900}"
+                               FontFamily="bold"
+                               HorizontalTextAlignment="Center"
+                               Margin="0,0,0,16"/>
+                        <Frame
+                            BackgroundColor="{StaticResource neutral50}"
+                            Padding="12,20"
+                            >
+                            <Grid ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="6">
+                                <Image 
+                                    Grid.Column="0"
+                                    WidthRequest="24">
+                                    <Image.Source>
+                                        <FontImageSource 
+                                            FontFamily="samsicons"
+                                            Size="100"
+                                            Glyph="&#xea49;"
+                                            Color="{StaticResource neutral500}"/>
+                                    </Image.Source>
+                                </Image>
+                                <Label Text="Radius"  Grid.Column="1"  FontSize="12" VerticalTextAlignment="Center" ></Label>
+                                <Label Grid.Column="2"/>
+                                <Label x:Name="resultRadius" Text="result" FontSize="12" Grid.Column="3" VerticalOptions="Center"></Label>
+
+                            </Grid>
+                        </Frame>
+                        <Frame
+                            Padding="12,20"
+                            BackgroundColor="{StaticResource neutral50}"
+                            
+                            >
+                            <Grid ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="6" VerticalOptions="Center">
+                                <Image 
+                                    Grid.Column="0"
+                                    WidthRequest="24">
+                                    <Image.Source>
+                                        <FontImageSource 
+                                            FontFamily="samsicons"
+                                            Size="100"
+                                            Glyph="&#xef4a;"
+                                            Color="{StaticResource neutral500}"/>
+                                    </Image.Source>
+                                </Image>
+                                <Label Text="Circumference"  Grid.Column="1"  FontSize="12" VerticalTextAlignment="Center" ></Label>
+                                <Label Grid.Column="2"/>
+                                <VerticalStackLayout Grid.Column="3" VerticalOptions="Center">
+
+                                    <Label x:Name="resultCircum" Text="result" FontSize="12" WidthRequest="100" LineBreakMode="WordWrap" HorizontalTextAlignment="End"></Label>
+                                </VerticalStackLayout>
+
+                            </Grid>
+
+                        </Frame>
+                        <Frame
+                            Padding="12,20"
+                            BackgroundColor="{StaticResource neutral50}"
+                            
+                            >
+                            <Grid ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="6" VerticalOptions="Center">
+                                <Image 
+                                    Grid.Column="0"
+                                    WidthRequest="24">
+                                    <Image.Source>
+                                        <FontImageSource 
+                                            FontFamily="samsicons"
+                                            Size="100"
+                                            Glyph="&#xe3be;"
+                                            Color="{StaticResource neutral500}"/>
+                                    </Image.Source>
+                                </Image>
+                                <Label Text="Area"  Grid.Column="1"  FontSize="12" VerticalTextAlignment="Center" ></Label>
+                                <Label Grid.Column="2"/>
+                                <Label x:Name="resultArea" Text="result"  Grid.Column="3" VerticalOptions="Center" FontSize="12"></Label>
+                            </Grid>
+                        </Frame>
+                        <Frame
+                            BackgroundColor="{StaticResource neutral50}"
+                            Padding="12,20">
+
+                            <Grid ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="3" VerticalOptions="Center">
+                                <Image
+                                    Grid.Column="0"
+                                    WidthRequest="24">
+                                    <Image.Source>
+                                        <FontImageSource 
+                                            FontFamily="samsicons"
+                                            Size="100"
+                                            Glyph="&#xe5d6;"
+                                            Color="{StaticResource neutral500}"/>
+                                    </Image.Source>
+                                </Image>
+                                <Label Text="Volume " FontSize="12" VerticalTextAlignment="Center" Grid.Column="1" VerticalOptions="Center"></Label>
+                                <Label Grid.Column="2" />
+                                <Label x:Name="resultVolume"  Text="result"  Grid.Column="3" VerticalOptions="Center" FontSize="12"></Label>
+
+                            </Grid>
+
+                        </Frame>
+
+                    </StackLayout>
+                </Frame>
+            </StackLayout>
+
+
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
